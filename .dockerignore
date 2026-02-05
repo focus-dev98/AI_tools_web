@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+README.md
+SETUP_GUIDE.md
+CHEATSHEET.md
+FEATURES.md
+*.log

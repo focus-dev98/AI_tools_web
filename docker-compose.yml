@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  ai-tools-directory:
+    build: .
+    image: ai-tools-directory:latest
+    container_name: ai-tools-container
+    ports:
+      - "8080:80"
+    restart: unless-stopped

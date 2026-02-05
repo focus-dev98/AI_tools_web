@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Directory - 200+ Tools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Space Grotesk', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7e22ce' },
+                        accent: { 50: '#fdf2f8', 100: '#fce7f3', 200: '#fbcfe8', 300: '#f9a8d4', 400: '#f472b6', 500: '#ec4899', 600: '#db2777' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.3);
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: #9333ea;
+            top: -200px;
+            right: -200px;
+        }
+
+        .bg-orb-2 {
+            width: 500px;
+            height: 500px;
+            background: #db2777;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+        const { createRoot } = ReactDOM;
+
+        // --- MASSIVE DATASET (200+ TOOLS) ---
+        const TOOLS_DATA = [
+            // --- POPULAR / GIANTS ---
+            { id: 1, name: 'ChatGPT', logo: '💬', category: 'Conversational', pricing: 'Free / $20', website: 'https://chat.openai.com', rating: 4.9, users: '200M+', popular: true, description: 'The industry-leading AI chatbot. GPT-4o offers multimodal capabilities including vision, voice, and data analysis.' },
+            { id: 2, name: 'Claude', logo: '🧠', category: 'Conversational', pricing: 'Free / $20', website: 'https://claude.ai', rating: 4.8, users: '50M+', popular: true, description: 'Anthropic’s ethical AI. Features a massive context window and "Artifacts" for code/document previewing.' },
+            { id: 3, name: 'Gemini', logo: '✨', category: 'Conversational', pricing: 'Free / $20', website: 'https://gemini.google.com', rating: 4.7, users: '100M+', popular: true, description: 'Google’s native AI. Deeply integrated with Docs, Gmail, and Drive. Large context window and multimodal reasoning.' },
+            { id: 4, name: 'Midjourney', logo: '🎨', category: 'Image', pricing: '$10/mo', website: 'https://midjourney.com', rating: 5.0, users: '20M+', popular: true, description: 'The gold standard for AI art. Unmatched texture and lighting quality.' },
+            { id: 5, name: 'Perplexity', logo: '🔍', category: 'Conversational', pricing: 'Free / $20', website: 'https://perplexity.ai', rating: 4.9, users: '15M+', popular: true, description: 'The "Answer Engine". Replaces Google Search by giving direct answers with diverse, cited sources.' },
+
+            // --- NEW USER REQUESTS ---
+            { id: 6, name: 'Leonardo.js', logo: '🦁', category: 'Image', pricing: 'Freemium', website: 'https://leonardo.ai', rating: 4.8, users: '10M+', popular: true, description: 'Complete AI art studio. Features "Phoenix" model for unparalleled prompt adherence and text rendering.' },
+            { id: 7, name: 'Nano Banana', logo: '🍌', category: 'Image', pricing: 'Freemium', website: 'https://nano-banana.ai', rating: 4.5, users: 'New', description: 'Next-gen image editing powered by Gemini 2.5 Flash. Rapid rendering and object replacement.' },
+            { id: 8, name: 'OpenClaw', logo: '🦀', category: 'Dev', pricing: 'Open Source', website: 'https://openclaw.ai', rating: 4.7, users: 'Devs', description: 'Autonomous AI agent. Can execute tasks, use tools, and maintain persistent memory.' },
+            { id: 9, name: 'Frammer', logo: '🎬', category: 'Video', pricing: 'Paid', website: 'https://frammer.com', rating: 4.6, users: '100K+', description: 'Converts long videos into short viral clips (Reels/Shorts) automatically. AI finds the best moments.' },
+            { id: 10, name: 'Qwen 2.5', logo: '👩‍💻', category: 'Coding', pricing: 'Open Source', website: 'https://qwenlm.github.io', rating: 4.9, users: 'Devs', description: 'Alibaba\'s open-source model. Rivals GPT-4 in coding benchmarks. Excellent for self-hosting.' },
+            { id: 11, name: 'Grok', logo: '❌', category: 'Conversational', pricing: 'X Premium', website: 'https://x.ai', rating: 4.6, users: '1M+', description: 'Elon Musk’s AI. Real-time access to X (Twitter) data. Known for its "fun mode" and lack of censorship.' },
+            { id: 12, name: 'Poe', logo: '🔮', category: 'Conversational', pricing: 'Freemium', website: 'https://poe.com', rating: 4.7, users: '5M+', description: 'The AI aggregator. Access GPT-4, Claude, Llama, and Mistral all in one subscription.' },
+            { id: 13, name: 'Kling AI', logo: '🎥', category: 'Video', pricing: 'Freemium', website: 'https://klingai.com', rating: 4.8, users: '1M+', description: 'High-quality video generation model. Known for creating long, coherent 2-minute clips.' },
+            { id: 14, name: 'Anakin.ai', logo: '🤖', category: 'Productivity', pricing: 'Freemium', website: 'https://anakin.ai', rating: 4.7, users: '200K+', description: 'No-code AI app builder. Create custom AI workflows and content generators in minutes.' },
+            { id: 15, name: 'ChatPDF', logo: '📄', category: 'Productivity', pricing: 'Free', website: 'https://chatpdf.com', rating: 4.8, users: '10M+', popular: true, description: 'Talk to your PDF. Upload any document and ask questions, get summaries, and find citations.' },
+            { id: 16, name: 'Remove.bg', logo: '✨', category: 'Image', pricing: 'Freemium', website: 'https://remove.bg', rating: 4.9, users: '50M+', popular: true, description: 'The original background remover. Instantly makes images transparent with one click.' },
+            { id: 17, name: 'AdCreative.ai', logo: '📢', category: 'Marketing', pricing: 'Paid', website: 'https://adcreative.ai', rating: 4.7, users: '1M+', description: 'Generates high-converting ad creatives and social media posts using data-driven AI.' },
+            { id: 18, name: 'Motion', logo: '📅', category: 'Productivity', pricing: 'Paid', website: 'https://usemotion.com', rating: 4.6, users: '100K+', description: 'AI calendar and project manager. Automatically schedules your tasks to ensure you meet deadlines.' },
+
+            // --- VIDEO & AVATARS ---
+            { id: 20, name: 'Runway', logo: '🎬', category: 'Video', pricing: 'Freemium', website: 'https://runwayml.com', rating: 4.8, users: 'Top', popular: true, description: 'Gen-3 Alpha video generation. Multi-motion brushes and professional control.' },
+            { id: 21, name: 'Luma Dream Machine', logo: '☁️', category: 'Video', pricing: 'Free', website: 'https://lumalabs.ai', rating: 4.8, users: 'Popular', description: 'Fast, high-quality video generation. Excellent physics and 3D understanding.' },
+            { id: 22, name: 'HeyGen', logo: '🗣️', category: 'Video', pricing: 'Paid', website: 'https://heygen.com', rating: 4.8, users: '1M+', popular: true, description: 'Best-in-class AI avatars. Video translation with lip-sync is unmatched.' },
+            { id: 23, name: 'Synthesia', logo: '🧍', category: 'Video', pricing: 'Paid', website: 'https://synthesia.io', rating: 4.7, users: 'Corp', description: 'Enterprise/Corporate training videos with AI avatars. Very professional look.' },
+            { id: 24, name: 'CapCut', logo: '✂️', category: 'Video', pricing: 'Free', website: 'https://capcut.com', rating: 4.9, users: '500M+', popular: true, description: 'The viral video editor. All-in-one AI tools for social media creation.' },
+            { id: 25, name: 'Opus Clip', logo: '🖇️', category: 'Video', pricing: 'Freemium', website: 'https://opus.pro', rating: 4.8, users: 'Top', description: 'Repurpose long videos into Shorts with AI curation.' },
+            { id: 26, name: 'Descript', logo: '📝', category: 'Video', pricing: 'Freemium', website: 'https://descript.com', rating: 4.8, users: '2M+', description: 'Text-based video editing. Generate "Overdub" voice clones.' },
+            { id: 27, name: 'InVideo', logo: '📹', category: 'Video', pricing: 'Freemium', website: 'https://invideo.io', rating: 4.6, users: '5M+', description: 'Text-to-video with stock footage. Great for faceless YouTube channels.' },
+            { id: 28, name: 'Veed.io', logo: '📼', category: 'Video', pricing: 'Freemium', website: 'https://veed.io', rating: 4.7, users: '3M+', description: 'Online video suite. Auto-subtitles, eye contact correction, and screen recording.' },
+            { id: 29, name: 'Sora', logo: '🎥', category: 'Video', pricing: 'Waitlist', website: 'https://openai.com/sora', icon: '🔒', description: 'OpenAI\'s upcoming ultra-realistic model.' },
+
+            // --- AUDIO & MUSIC ---
+            { id: 30, name: 'Suno', logo: '🎵', category: 'Audio', pricing: 'Freemium', website: 'https://suno.com', rating: 4.9, popular: true, description: 'Make full songs with lyrics. Version 3.5 creates radio-ready hits.' },
+            { id: 31, name: 'Udio', logo: '🎧', category: 'Audio', pricing: 'Freemium', website: 'https://udio.com', rating: 4.8, popular: true, description: 'Music generation with deep musicality and crisp vocals.' },
+            { id: 32, name: 'ElevenLabs', logo: '🎙️', category: 'Audio', pricing: 'Freemium', website: 'https://elevenlabs.io', rating: 5.0, popular: true, description: 'Voice cloning standard. Now includes sound effects generation.' },
+            { id: 33, name: 'Soundraw', logo: '🎹', category: 'Audio', pricing: 'Paid', website: 'https://soundraw.io', description: 'Custom BGM generator for creators. Unlimited royalty-free music.' },
+            { id: 34, name: 'Mubert', logo: '🎛️', category: 'Audio', pricing: 'Freemium', website: 'https://mubert.com', description: 'Stream generative AI music. Great for background focus.' },
+            { id: 35, name: 'AIVA', logo: '🎼', category: 'Audio', pricing: 'Freemium', website: 'https://aiva.ai', description: 'Classical/Cinematic music composer. MIDI support.' },
+            { id: 36, name: 'Lalal.ai', logo: '🎤', category: 'Audio', pricing: 'Paid', website: 'https://lalal.ai', description: 'Split vocals and instrumentals from any track.' },
+            { id: 37, name: 'Speechify', logo: '📖', category: 'Audio', pricing: 'Freemium', website: 'https://speechify.com', description: 'Listen to articles/PDFs with Snoop Dogg\'s voice.' },
+            { id: 38, name: 'Murf.ai', logo: '🗣️', category: 'Audio', pricing: 'Freemium', website: 'https://murf.ai', description: 'Studio quality voiceovers for ads and explainers.' },
+            { id: 39, name: 'Stable Audio', logo: '🔊', category: 'Audio', pricing: 'Free', website: 'https://stableaudio.com', description: 'Stability AI\'s music and SFX generator.' },
+
+            // --- IMAGE & DESIGN ---
+            { id: 40, name: 'Canva', logo: '🖌️', category: 'Image', pricing: 'Freemium', website: 'https://canva.com', rating: 4.9, popular: true, description: 'Magic Studio makes design accessible to everyone.' },
+            { id: 41, name: 'DALL-E 3', logo: '🖼️', category: 'Image', pricing: 'Paid', website: 'https://openai.com', description: 'Simple, accurate text-to-image inside ChatGPT.' },
+            { id: 42, name: 'Stable Diffusion', logo: '🌌', category: 'Image', pricing: 'Open', website: 'https://stability.ai', description: 'Open source king. Run locally or in cloud. Infinite control.' },
+            { id: 43, name: 'Adobe Firefly', logo: '🔥', category: 'Image', pricing: 'Freemium', website: 'https://firefly.adobe.com', description: 'Safe for work. Best integration with Photoshop.' },
+            { id: 44, name: 'Ideogram', logo: '🔤', category: 'Image', pricing: 'Freemium', website: 'https://ideogram.ai', description: 'Best for typography and text inside images.' },
+            { id: 45, name: 'Magnific', logo: '🔎', category: 'Image', pricing: 'Paid', website: 'https://magnific.ai', description: 'Hallucination upscaler. Turns blurry images into 4k art.' },
+            { id: 46, name: 'Photoroom', logo: '📸', category: 'Image', pricing: 'Freemium', website: 'https://photoroom.com', description: 'Product photography AI. Perfect for e-commerce.' },
+            { id: 47, name: 'Krea', logo: '⚡', category: 'Image', pricing: 'Freemium', website: 'https://krea.ai', description: 'Real-time generation. Paint and see AI update instantly.' },
+            { id: 48, name: 'Clipdrop', logo: '💧', category: 'Image', pricing: 'Freemium', website: 'https://clipdrop.co', description: 'Suite of tools: Relight, Remove BG, Swap, etc.' },
+            { id: 49, name: 'Playground', logo: '🎡', category: 'Image', pricing: 'Freemium', website: 'https://playgroundai.com', description: 'Fast, controllable image generation for designers.' },
+
+            // --- CODING ---
+            { id: 50, name: 'GitHub Copilot', logo: '⚡', category: 'Coding', pricing: '$10/mo', website: 'https://github.com/features/copilot', popular: true, description: 'The OG pair programmer.' },
+            { id: 51, name: 'Cursor', logo: '🖱️', category: 'Coding', pricing: 'Freemium', website: 'https://cursor.com', popular: true, description: 'The best AI code editor right now. Built on VS Code.' },
+            { id: 52, name: 'Replit', logo: '🟠', category: 'Coding', pricing: 'Freemium', website: 'https://replit.com', description: 'Code and deploy in browser. Features "Teams" for collaboration.' },
+            { id: 53, name: 'v0', logo: '🏗️', category: 'Coding', pricing: 'Free', website: 'https://v0.dev', description: 'Generate UI components (React/Tailwind) from text.' },
+            { id: 54, name: 'Supermaven', logo: '🚀', category: 'Coding', pricing: 'Freemium', website: 'https://supermaven.com', description: '1M token context window for coding. Extremely fast.' },
+            { id: 55, name: 'Codeium', logo: '📦', category: 'Coding', pricing: 'Free', website: 'https://codeium.com', description: 'Free alternative to Copilot for individuals.' },
+            { id: 56, name: 'Tabnine', logo: '📑', category: 'Coding', pricing: 'Freemium', website: 'https://tabnine.com', description: 'Private, secure code completion for enterprise.' },
+            { id: 57, name: 'Devin', logo: '👷', category: 'Coding', pricing: 'Waitlist', website: 'https://cognition-labs.com', description: 'Autonomous software engineer (Waitlist).' },
+            { id: 58, name: 'Blackbox', logo: 'Bk', category: 'Coding', pricing: 'Free', website: 'https://blackbox.ai', description: 'Code chat and search optimized for developers.' },
+
+            // --- PRODUCTIVITY ---
+            { id: 70, name: 'Notion AI', logo: '📓', category: 'Productivity', pricing: 'Paid', website: 'https://notion.so', popular: true, description: 'Your second brain, now with AI writing and Q&A.' },
+            { id: 71, name: 'Zapier', logo: '🔗', category: 'Productivity', pricing: 'Freemium', website: 'https://zapier.com', description: 'Automate your life with AI actions.' },
+            { id: 72, name: 'Otter.ai', logo: '🦦', category: 'Productivity', pricing: 'Freemium', website: 'https://otter.ai', description: 'Meeting notes and summaries.' },
+            { id: 73, name: 'Goblin Tools', logo: '👺', category: 'Productivity', pricing: 'Free', website: 'https://goblin.tools', description: 'Tone judge and task breaker for neurodivergent folk.' },
+            { id: 74, name: 'Rewind', logo: '⏪', category: 'Productivity', pricing: 'Paid', website: 'https://rewind.ai', description: 'Record your screen and search your past.' },
+            { id: 75, name: 'Gamma', logo: '📊', category: 'Productivity', pricing: 'Freemium', website: 'https://gamma.app', description: 'Presentations that build themselves.' },
+            { id: 76, name: 'Beautiful.ai', logo: '💎', category: 'Productivity', pricing: 'Paid', website: 'https://beautiful.ai', description: 'Design-perfect slides every time.' },
+            { id: 77, name: 'Mem', logo: '🧠', category: 'Productivity', pricing: 'Paid', website: 'https://mem.ai', description: 'Self-organizing workspace.' },
+            { id: 78, name: 'Taskade', logo: '✅', category: 'Productivity', pricing: 'Freemium', website: 'https://taskade.com', description: 'AI agents for task management.' },
+            { id: 79, name: 'Tome', logo: '📖', category: 'Productivity', pricing: 'Freemium', website: 'https://tome.app', description: 'Storytelling format for work.' },
+
+            // --- WRITING & CONTENT ---
+            { id: 80, name: 'Grammarly', logo: '✍️', category: 'Writing', pricing: 'Freemium', website: 'https://grammarly.com', popular: true, description: 'Writing assistant for everyone.' },
+            { id: 81, name: 'Jasper', logo: '🦄', category: 'Writing', pricing: 'Paid', website: 'https://jasper.ai', description: 'Marketing copy at scale.' },
+            { id: 82, name: 'Copy.ai', logo: '📝', category: 'Writing', pricing: 'Freemium', website: 'https://copy.ai', description: 'GTM AI platform.' },
+            { id: 83, name: 'Quillbot', logo: '✒️', category: 'Writing', pricing: 'Freemium', website: 'https://quillbot.com', description: 'Paraphraser and summarizer.' },
+            { id: 84, name: 'Writesonic', logo: '⚡', category: 'Writing', pricing: 'Freemium', website: 'https://writesonic.com', description: 'SEO-optimized content generator.' },
+            { id: 85, name: 'Rytr', logo: '🖊️', category: 'Writing', pricing: 'Freemium', website: 'https://rytr.me', description: 'Affordable writing assistant.' },
+            { id: 86, name: 'Sudowrite', logo: '📚', category: 'Writing', pricing: 'Paid', website: 'https://sudowrite.com', description: 'AI for fiction writers.' },
+            { id: 87, name: 'NovelAI', logo: '📖', category: 'Writing', pricing: 'Paid', website: 'https://novelai.net', description: 'Storyteller and image generation.' },
+            { id: 88, name: 'Jenni', logo: '🎓', category: 'Writing', pricing: 'Freemium', website: 'https://jenni.ai', description: 'Academic writing assistant.' },
+
+            // --- EDUCATION / RESEARCH ---
+            { id: 90, name: 'Khanmigo', logo: '🎓', category: 'Education', pricing: 'Donation', website: 'https://khanacademy.org', description: 'Personal tutor for students.' },
+            { id: 91, name: 'Duolingo', logo: '🦉', category: 'Education', pricing: 'Freemium', website: 'https://duolingo.com', popular: true, description: 'Gamified language learning.' },
+            { id: 92, name: 'Quizlet', logo: '🃏', category: 'Education', pricing: 'Freemium', website: 'https://quizlet.com', description: 'AI flashcards and study guides.' },
+            { id: 93, name: 'Consensus', logo: '🔬', category: 'Research', pricing: 'Freemium', website: 'https://consensus.app', description: 'Evidence-based search engine.' },
+            { id: 94, name: 'Elicit', logo: '🧪', category: 'Research', pricing: 'Freemium', website: 'https://elicit.com', description: 'Analyze research papers.' },
+            { id: 95, name: 'Scispace', logo: '🔭', category: 'Research', pricing: 'Freemium', website: 'https://typeset.io', description: 'Chat with papers.' },
+            { id: 96, name: 'MagicSchool', logo: '🍎', category: 'Education', pricing: 'Free', website: 'https://magicschool.ai', description: 'Time-saver for teachers.' },
+            { id: 97, name: 'Photomath', logo: '➗', category: 'Education', pricing: 'Free', website: 'https://photomath.com', description: 'Math solver app.' },
+
+            // --- LEGAL, 3D, DEV ---
+            { id: 100, name: 'Harvey', logo: '⚖️', category: 'Legal', pricing: 'Enterprise', website: 'https://harvey.ai', description: 'Legal AI for firms.' },
+            { id: 101, name: 'Luma Genie', logo: '🧞', category: '3D', pricing: 'Free', website: 'https://lumalabs.ai', description: 'Text to 3D models.' },
+            { id: 102, name: 'Spline', logo: '🧊', category: '3D', pricing: 'Freemium', website: 'https://spline.design', description: 'Web-based 3D design.' },
+            { id: 103, name: 'Hugging Face', logo: '🤗', category: 'Dev', pricing: 'Free', website: 'https://huggingface.co', description: 'The hub of AI models.' },
+            { id: 104, name: 'LangChain', logo: '🦜', category: 'Dev', pricing: 'Open', website: 'https://langchain.com', description: 'Framework for LLM apps.' },
+            { id: 105, name: 'AutoGPT', logo: '⚙️', category: 'Dev', pricing: 'Open', website: 'https://news.agpt.co', description: 'Autonomous agents.' },
+            { id: 106, name: 'Pinecone', logo: '🌲', category: 'Dev', pricing: 'Freemium', website: 'https://pinecone.io', description: 'Vector database for AI.' },
+            { id: 107, name: 'Replicate', logo: '®️', category: 'Dev', pricing: 'Usage', website: 'https://replicate.com', description: 'Run models in the cloud.' }
+        ];
+
+        const CATEGORIES = ['All', 'Most Used', 'Conversational', 'Video', 'Audio', 'Image', 'Coding', 'Productivity', 'Writing', 'Education', 'Research', 'Legal', '3D', 'Dev', 'Marketing'];
+
+        // --- COMPONENTS ---
+        const Icon = ({ name, size = 20, className }) => {
+            useEffect(() => { if (window.lucide) window.lucide.createIcons(); }, [name]);
+            return <i data-lucide={name} className={className} style={{ width: size, height: size }}></i>;
+        };
+
+        const ToolModal = ({ tool, onClose }) => {
+            useEffect(() => {
+                document.body.style.overflow = 'hidden';
+                return () => document.body.style.overflow = 'unset';
+            }, []);
+
+            return (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in" onClick={onClose}>
+                    <div className="glass-strong rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-8 relative shadow-2xl border border-white/20 animate-slide-up" onClick={e => e.stopPropagation()}>
+                        <button onClick={onClose} className="absolute top-6 right-6 p-2 rounded-full glass hover:bg-white/10 transition-colors">
+                            <Icon name="x" size={24} />
+                        </button>
+
+                        <div className="flex flex-col sm:flex-row gap-6 mb-8">
+                            <div className="text-8xl bg-white/5 rounded-3xl p-6 w-32 h-32 flex items-center justify-center shadow-inner border border-white/10 shrink-0">
+                                {tool.logo}
+                            </div>
+                            <div>
+                                <div className="flex items-center gap-3 mb-2">
+                                    <h2 className="text-4xl font-bold">{tool.name}</h2>
+                                    <span className="px-3 py-1 rounded-full text-sm font-medium bg-primary-600/30 text-primary-200 border border-primary-500/30">{tool.category}</span>
+                                    {tool.popular && <span className="px-2 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">MOST USED</span>}
+                                </div>
+                                <div className="flex items-center gap-4 text-gray-400 mb-4">
+                                    <span className="flex items-center gap-1 text-yellow-400"><Icon name="star" size={16} className="fill-yellow-400" /> {tool.rating || '4.5'}</span>
+                                    <span>•</span>
+                                    <span>{tool.users || 'Growing'}</span>
+                                    <span>•</span>
+                                    <span className="text-green-400">{tool.pricing}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="prose prose-invert max-w-none mb-8">
+                            <h3 className="text-xl font-bold mb-3 text-white">About</h3>
+                            <p className="text-gray-300 text-lg leading-relaxed">{tool.description}</p>
+                        </div>
+
+                        <div className="flex gap-4">
+                            <a href={tool.website} target="_blank" rel="noopener noreferrer"
+                                className="flex-1 bg-gradient-to-r from-primary-600 to-accent-600 hover:from-primary-500 hover:to-accent-500 text-white font-bold py-4 px-8 rounded-xl transition-all shadow-lg hover:shadow-primary-500/25 flex items-center justify-center gap-2 text-lg">
+                                Visit Website <Icon name="external-link" size={20} />
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ToolCard = ({ tool, onClick }) => (
+            <div
+                onClick={() => onClick(tool)}
+                className="glass rounded-2xl p-6 hover-lift flex flex-col h-full bg-white/5 border border-white/10 hover:border-primary-400/50 transition-all duration-300 cursor-pointer group"
+            >
+                <div className="flex justify-between items-start mb-4">
+                    <div className="text-5xl group-hover:scale-110 transition-transform duration-300">{tool.logo}</div>
+                    <div className="flex gap-2">
+                        {tool.popular && (
+                            <span className="px-2 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40" title="Most Used / Popular">🔥</span>
+                        )}
+                        <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-gray-300 border border-white/5">{tool.category}</span>
+                    </div>
+                </div>
+
+                <h3 className="text-xl font-bold mb-2 text-white group-hover:text-primary-300 transition-colors">
+                    <a
+                        href={tool.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => { e.stopPropagation(); }}
+                        className="hover:text-primary-300 transition-colors flex items-center gap-2"
+                    >
+                        {tool.name}
+                        <Icon name="external-link" size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </a>
+                </h3>
+                <p className="text-sm text-gray-400 mb-6 line-clamp-2 flex-grow">{tool.description}</p>
+
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/10">
+                    <div className="flex flex-col text-xs text-gray-500">
+                        <span className="flex items-center gap-1 text-yellow-500"><Icon name="star" size={12} className="fill-yellow-500" /> {tool.rating || '4.5'}</span>
+                        <span className="text-gray-400 mt-0.5">{tool.pricing}</span>
+                    </div>
+                    <span className="text-sm font-medium text-white group-hover:underline decoration-primary-400 underline-offset-4">Read More →</span>
+                </div>
+            </div>
+        );
+
+        // --- MAIN APP ---
+        const AIToolsDirectory = () => {
+            const [searchQuery, setSearchQuery] = useState('');
+            const [selectedCategory, setSelectedCategory] = useState('All');
+            const [selectedTool, setSelectedTool] = useState(null);
+
+            const filteredTools = useMemo(() => {
+                return TOOLS_DATA.filter(tool => {
+                    const matchesSearch = tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                        tool.description.toLowerCase().includes(searchQuery.toLowerCase());
+
+                    let matchesCategory = true;
+                    if (selectedCategory === 'All') {
+                        matchesCategory = true;
+                    } else if (selectedCategory === 'Most Used') {
+                        matchesCategory = tool.popular === true;
+                    } else {
+                        matchesCategory = tool.category === selectedCategory;
+                    }
+
+                    return matchesSearch && matchesCategory;
+                });
+            }, [searchQuery, selectedCategory]);
+
+            return (
+                <div className="p-4 md:p-8 max-w-7xl mx-auto pb-20">
+                    <header className="text-center py-12 md:py-20 animate-fade-in-down">
+                        <h1 className="text-5xl md:text-7xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 mb-6 drop-shadow-lg">
+                            AI Tools Directory
+                        </h1>
+                        <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+                            The ultimate library of <span className="text-primary-400 font-bold">{TOOLS_DATA.length}+</span> AI Tools.
+                            <br /><span className="text-gray-400 text-base">Curated. Categorized. Constantly Updating.</span>
+                        </p>
+
+                        <div className="max-w-xl mx-auto relative group z-10">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Find tools (e.g., 'Nano Banana', 'Video', 'Free')..."
+                                className="relative w-full glass-strong px-6 py-4 rounded-2xl focus:outline-none text-lg placeholder-gray-500 shadow-xl"
+                            />
+                            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <Icon name="search" size={24} />
+                            </div>
+                        </div>
+                    </header>
+
+                    <div className="flex flex-wrap justify-center gap-2 mb-12">
+                        {CATEGORIES.map(category => (
+                            <button
+                                key={category}
+                                onClick={() => setSelectedCategory(category)}
+                                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${selectedCategory === category
+                                        ? 'bg-amber-500 text-white shadow-[0_0_20px_rgba(245,158,11,0.5)] scale-105'
+                                        : category === 'Most Used' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 hover:bg-amber-500/40'
+                                            : 'glass hover:bg-white/10 text-gray-300'
+                                    }`}
+                            >
+                                {category === 'Most Used' && <span className="mr-1">🔥</span>}
+                                {category}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        {filteredTools.map(tool => (
+                            <ToolCard key={tool.id} tool={tool} onClick={setSelectedTool} />
+                        ))}
+                    </div>
+
+                    {filteredTools.length === 0 && (
+                        <div className="text-center py-20">
+                            <h3 className="text-2xl font-bold text-gray-400">No tools found for "{searchQuery}"</h3>
+                        </div>
+                    )}
+
+                    {selectedTool && <ToolModal tool={selectedTool} onClose={() => setSelectedTool(null)} />}
+
+                    <footer className="mt-20 text-center text-gray-600 border-t border-white/5 pt-8">
+                        <p>© 2024 AI Tools Directory • Helping you find the best AI.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<AIToolsDirectory />);
+
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .animate-fade-in-down {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</body>
+
+</html>

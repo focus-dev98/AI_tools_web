@@ -1,0 +1,45 @@
+name: Docker CI & Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: write  # Crucial: allows GitHub to create the 'gh-pages' branch
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        # This builds your image on the GitHub Runner
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false 
+          # We "load" the image into the local runner's docker engine so we can access it
+          load: true 
+          tags: ai-tools-directory:latest
+
+      - name: Extract Build Files
+        # We reach inside your container to grab the final website files
+        run: |
+          docker create --name tmp-container ai-tools-directory:latest
+          # IMPORTANT: Check if your files are in /usr/share/nginx/html or /app/dist
+          docker cp tmp-container:/usr/share/nginx/html ./public_dist
+          docker rm tmp-container
+
+      - name: Deploy to GitHub Pages
+        # This puts your folder online at <username>.github.io/<repo-name>
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public_dist

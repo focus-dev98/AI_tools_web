@@ -1,0 +1,17 @@
+{
+  "name": "ai-tools-directory",
+  "version": "2.0.0",
+  "description": "A modern, static AI tools directory.",
+  "scripts": {
+    "start": "npx serve .",
+    "docker:build": "docker build -t ai-tools-directory .",
+    "docker:run": "docker run -p 8080:80 ai-tools-directory"
+  },
+  "keywords": [
+    "ai",
+    "directory",
+    "static"
+  ],
+  "author": "",
+  "license": "MIT"
+}
